@@ -1,22 +1,20 @@
-import C from "../constants/colors";
-import SectionLabel from "./ui/SectionLabel";
+import { useState } from "react";
+import { PROJECTS } from "../constants/projects";
 import ProjectCard from "./ui/ProjectCard";
-import { PROJECTS } from "../constants/data";
+import ProjectDrawer from "./ProjectDrawer";
 
 export default function Projects() {
+  const [selected, setSelected] = useState(null);
+
   return (
-    <section id="projects" style={{ position: "relative", zIndex: 1, background: C.surface }}>
-      <div className="pf-section-pad" style={{ maxWidth: 1140, margin: "0 auto", padding: "104px 48px" }}>
-        <SectionLabel>Projects</SectionLabel>
-
-        <h2 style={{ fontFamily: "'Fraunces', serif", fontWeight: 800, fontSize: "clamp(2.2rem, 4vw, 3.4rem)", letterSpacing: "-0.03em", lineHeight: 1.05, marginBottom: 60 }}>
-          Selected Work
-        </h2>
-
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 2 }}>
-          {PROJECTS.map((p) => <ProjectCard key={p.num} p={p} />)}
+    <section id="projects" className="projects">
+      <div className="projects-inner">
+        <h2 className="section-title">Projects</h2>
+        <div className="project-grid">
+          {PROJECTS.map((p) => <ProjectCard key={p.id} p={p} onOpen={setSelected} />)}
         </div>
       </div>
+      <ProjectDrawer project={selected} onClose={() => setSelected(null)} />
     </section>
   );
 }
