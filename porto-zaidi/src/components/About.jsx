@@ -1,51 +1,35 @@
-import C from "../constants/colors";
-import SectionLabel from "./ui/SectionLabel";
+import { ABOUT_PHOTO } from "../constants/site";
 
-const STATS = [
-  { num: "3.34", label: "GPA — UAD Informatics" },
-  { num: "5+",   label: "Projects Delivered" },
-  { num: "2yr",  label: "Org. Leadership" },
-  { num: "∞",    label: "Learning Mindset" },
-];
+// Ubah teks di sini. Tiga kalimat sudah cukup.
+const INTRO =
+  "I'm an Informatics graduate from Universitas Ahmad Dahlan who builds both sides of an app: the interface in React and Figma, and the bots and automation behind it in Python and Node.js. " +
+  "Most of what I know I picked up by building something I'd never built before, and I like projects that push me into new territory. " +
+  "Outside code, I led the Balikpapan student association in Yogyakarta, where I learned to plan programs, run events, and coordinate teams.";
 
-const PARAGRAPHS = [
-  "I'm a fresh Informatics graduate from Universitas Ahmad Dahlan, specializing in frontend development, UX design, and automation. I love building tools that solve real problems.",
-  "As President of the Balikpapan Student Association in Yogyakarta, I led teams, managed programs, and coordinated large-scale events — strengthening my communication and leadership.",
-  "I embrace AI-assisted workflows as a development multiplier, staying adaptable and fast in a rapidly evolving tech landscape.",
+const FACTS = [
+  { label: "Education",  value: "B.Sc. Informatics, Universitas Ahmad Dahlan, 2021 to 2026" },
+  { label: "Leadership", value: "President, KPMB Yogyakarta, 2024 to 2025" },
+  { label: "Based in",   value: "Balikpapan, Indonesia" },
 ];
 
 export default function About() {
   return (
-    <section id="about" style={{ position: "relative", zIndex: 1, background: C.surface }}>
-      <div className="pf-section-pad" style={{ maxWidth: 1140, margin: "0 auto", padding: "104px 48px" }}>
-        <SectionLabel>About</SectionLabel>
-
-        <div className="pf-two-col" style={{ display: "grid", gridTemplateColumns: "1.1fr 0.9fr", gap: 72, alignItems: "start" }}>
-
-          {/* Left: text */}
-          <div>
-            <h2 style={{ fontFamily: "'Fraunces', serif", fontWeight: 800, fontSize: "clamp(2.2rem, 4vw, 3.4rem)", letterSpacing: "-0.03em", lineHeight: 1.05, marginBottom: 36 }}>
-              Building Digital<br /><em style={{ color: C.gold, fontStyle: "italic" }}>Solutions</em>
-            </h2>
-            {PARAGRAPHS.map((p, i) => (
-              <p key={i} style={{ fontSize: "0.95rem", color: C.muted2, lineHeight: 1.85, marginBottom: 18, fontWeight: 300 }}>{p}</p>
-            ))}
-          </div>
-
-          {/* Right: stats grid */}
-          <div className="pf-stats-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 2 }}>
-            {STATS.map((s) => (
-              <div key={s.label} style={{ background: C.bg, border: `1px solid ${C.goldBorder}`, padding: "28px 24px" }}>
-                <div style={{ fontFamily: "'Fraunces', serif", fontWeight: 800, fontSize: "2.4rem", color: C.gold, lineHeight: 1, marginBottom: 8 }}>
-                  {s.num}
-                </div>
-                <div style={{ fontFamily: "'DM Mono', monospace", fontSize: "0.62rem", color: C.muted, letterSpacing: "0.06em", lineHeight: 1.5 }}>
-                  {s.label}
-                </div>
+    <section id="about" className="about">
+      <div className={`about-inner${ABOUT_PHOTO ? " has-photo" : ""}`}>
+        {ABOUT_PHOTO && (
+          <img className="about-photo" src={ABOUT_PHOTO} alt="Portrait of Zaidi Mufthisor" loading="lazy" />
+        )}
+        <h2 className="about-title">About</h2>
+        <div className="about-body">
+          <p className="about-text">{INTRO}</p>
+          <dl className="facts">
+            {FACTS.map((f) => (
+              <div key={f.label}>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
               </div>
             ))}
-          </div>
-
+          </dl>
         </div>
       </div>
     </section>
